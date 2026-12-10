@@ -1,0 +1,86 @@
+Inventory Atlas v1.0.7 — Startup Performance / Lazy UI
+- Build only the lightweight ATLAS launcher during login. The main panel and
+  its native item artwork now initialize only when ATLAS is first clicked.
+- Prevent inventory aggregation, sorting, and redraws for a hidden Atlas window.
+- Run expensive GetItemInfoByType trade audits only while Atlas is visible;
+  process at most one item type per 0.60 seconds, with redraws coalesced to
+  once per 3 seconds when binding evidence changes.
+- Do not poll coffer UI visibility for Auto Deposit when both modes are OFF.
+- No changes to saved data schema, chest identity logic, chest contents,
+  automatic synchronization, AH quote persistence, or deposit transfer rules.
+- This is a source-level optimization; live FPS still requires testing.
+
+Inventory Atlas v1.0.6 — Opt-in Auto Deposit / AutoStore Compatibility
+
+- Two mutually exclusive ON/OFF switches on the Storage sidebar:
+  Store all and Match stacks (existing itemType in open chest).
+- Uses X2Bag:MoveToEmptyCofferSlot(slot) from the inspected AutoStore addon.
+- Skips pinned and bag-container items; excludes known portable chest IDs.
+- 300 ms between attempts, verifies slot changed, retries at most three times.
+- Requires visible native UIC_COFFER; no operation on stale coffer caches.
+- Stops on close, full coffer, suspicious slot/capacity changes, or toggle OFF.
+- Switches default OFF on each login. Never opens or cycles through chests.
+- The old read-only API lab remains available on Storage -> API lab.
+- Existing chest recognition, saved storage records, item icons, auction
+  quotes and public-release save keys remain unchanged.
+
+Inventory Atlas v1.0.5 — Pocket Chest API Discovery
+
+- Read-only scan of proposed X2Bag / X2Item / X2Interaction / X2Coffer
+  activation/opening method names. Logs method availability to game chat.
+- Imports X2Interaction through the addon API importer if available.
+- Adds an opt-in 12-second Manual Open Watch to count native coffer events
+  while the player right-clicks a chest normally, with read-only coffer state checks.
+- Existing 1.0.4 single EquipBagItem action retained as LEGACY opt-in only.
+- No new item-activation candidate is invoked, and no inventory transfers
+  or saved chest/quote state modifications are introduced.
+- Full ZIP preserving all existing features and saved WT_v1_* data.
+
+Inventory Atlas v1.0.4 — Pocket Chest Activation Diagnostic
+
+- Added a separate opt-in Pocket chest test panel on the Storage sidebar.
+- Catalog of 45 distinct player-supplied chest item type IDs; no assumption
+  about which chests the player owns or how the game classifies open coffers.
+- Scans live bag inventory for known types and displays their name/ID/slot.
+- Rechecks slot and type just before issuing ONE EquipBagItem(slot,false) call.
+- Waits for the COFFER_INTERACTION_START event and readable coffer data.
+- Reports missing APIs, stale slots, timeouts and inconclusive observations.
+- Never automatically cycles to another chest or moves any items.
+- Item 9002952 ("Trash") explicitly excluded from activation for safety.
+- Preserves all existing v1.0.3 deletion, chest tracking, duplication, icon
+  and saved quote functionality and WT_v1_* saved data keys.
+- Live client behavior is unverified until players test; use outside combat.
+
+Inventory Atlas v1.0.3 — Delete Saved Chest
+
+- Added Delete chest action on Storage tab with two-step confirmation.
+- Deletes only Atlas saved data, never the actual ArcheRage chest/items.
+- Bag and Bank remain protected.
+- Persists tombstone before clearing memory to prevent deleted chests reappearing on restart.
+- Removes deleted chest from totals, global search, duplicates and storage list.
+- Ignores the open chest's cached contents immediately after deletion to avoid accidental auto re-registration.
+- Reuses available deleted chest slot IDs when discovering new storage.
+- Preserves the icon renderer, binding logic, AH prices and other functionality.
+
+1.0.2  |  Cross-Location Duplicate Detection
+- Duplicates lists an item+grade only when it occurs in two or more distinct
+  storage locations (bag, bank, furniture, pocket chests).
+- Multiple copies in a single chest or bag are not treated as duplicates,
+  including unstackable items and stacks at the maximum stack size.
+- Total stack count remains visible for informational purposes.
+- No changes to saved data, chest auto-recognition, scanning, valuation or icons.
+
+1.0.1  |  Tradeability UI Color
+- Untradeable item rows now show the text "No" in red in the TRADE column.
+- Existing Yes/Mixed/Unknown indicators remain legible and are reset correctly when switching pages.
+- No changes to scanning, automatic chest discovery, saved data, price collection or item art.
+
+1.0.0  |  Public Release
+- Replaced fixed 6 furniture / 10 pocket chest model with a per-player registry.
+- Introduced safe automatic discovery of new storage on strong open/transition evidence.
+- Retained prior storage IDs and quote cache when upgrading from 0.3.x builds.
+- Removed personal test items as universal bound/untradeable assumptions.
+- Removed preinstalled pocket ownership list and static storage count text.
+- Automatically initializes in-game item icons and grade borders, one row at a time.
+- Kept storage-search, duplicates, storage renaming, AH values and stable auto-sync.
+- Added first-install guidance, known limitations and troubleshooting notes.
